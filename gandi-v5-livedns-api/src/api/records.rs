@@ -23,6 +23,8 @@ pub struct Record {
 /// # Examples:
 ///
 /// ```no_run
+/// use gandi_v5_livedns_api::records::UpsertRecord;
+///
 /// let record = UpsertRecord { rrset_values: vec!["127.0.0.1".to_owned()], rrset_ttl: Some(300) };
 /// ```
 #[derive(Debug, Serialize)]
@@ -41,11 +43,18 @@ impl Api {
     /// # Examples:
     ///
     /// ```no_run
-    /// let api = Api::build(Endpoint::Prod, "token")?;
+    /// use gandi_v5_livedns_api::{Api, Endpoint};
     ///
-    /// let records = api.records("example.org").await?;
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let api = Api::build(Endpoint::Prod, "token")?;
     ///
-    /// println!("{:?}", records);
+    ///     let records = api.records("example.org").await?;
+    ///
+    ///     println!("{:?}", records);
+    ///
+    ///     Ok(())
+    /// }
     /// ```
     pub async fn records(&self, fqdn: &str) -> Result<Vec<Record>, Box<dyn Error>> {
         self.engine
@@ -60,12 +69,19 @@ impl Api {
     /// # Examples:
     ///
     /// ```no_run
-    /// let api = Api::build(Endpoint::Prod, "token")?;
+    /// use gandi_v5_livedns_api::{Api, Endpoint};
     ///
-    /// // get records for test.example.org
-    /// let records = api.records_by_name("example.org", "test").await?;
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let api = Api::build(Endpoint::Prod, "token")?;
     ///
-    /// println!("{:?}", records);
+    ///     // get records for test.example.org
+    ///     let records = api.records_by_name("example.org", "test").await?;
+    ///
+    ///     println!("{:?}", records);
+    ///
+    ///     Ok(())
+    /// }
     /// ```
     pub async fn records_by_name(
         &self,
@@ -84,12 +100,19 @@ impl Api {
     /// # Examples:
     ///
     /// ```no_run
-    /// let api = Api::build(Endpoint::Prod, "token")?;
+    /// use gandi_v5_livedns_api::{Api, Endpoint};
     ///
-    /// // get TXT record for test.example.org
-    /// let record = api.record_by_name_and_type("example.org", "test", "TXT").await?;
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let api = Api::build(Endpoint::Prod, "token")?;
     ///
-    /// println!("{:?}", record);
+    ///     // get TXT record for test.example.org
+    ///     let record = api.record_by_name_and_type("example.org", "test", "TXT").await?;
+    ///
+    ///     println!("{:?}", record);
+    ///
+    ///     Ok(())
+    /// }
     /// ```
     pub async fn record_by_name_and_type(
         &self,
@@ -112,11 +135,18 @@ impl Api {
     /// # Examples:
     ///
     /// ```no_run
-    /// let api = Api::build(Endpoint::Prod, "token")?;
+    /// use gandi_v5_livedns_api::{Api, Endpoint, records::UpsertRecord};
     ///
-    /// // create multiple A records for test.example.org
-    /// let record = UpsertRecord { rrset_values: vec!["10.0.0.1".to_owned(), "10.0.0.2".to_owned()], rrset_ttl: Some(300) };
-    /// api.create_record_by_name_and_type("example.org", "test", "A", &record).await?;
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let api = Api::build(Endpoint::Prod, "token")?;
+    ///
+    ///     // create multiple A records for test.example.org
+    ///     let record = UpsertRecord { rrset_values: vec!["10.0.0.1".to_owned(), "10.0.0.2".to_owned()], rrset_ttl: Some(300) };
+    ///     api.create_record_by_name_and_type("example.org", "test", "A", &record).await?;
+    ///
+    ///     Ok(())
+    /// }
     /// ```
     pub async fn create_record_by_name_and_type(
         &self,
@@ -142,11 +172,18 @@ impl Api {
     /// # Examples:
     ///
     /// ```no_run
-    /// let api = Api::build(Endpoint::Prod, "token")?;
+    /// use gandi_v5_livedns_api::{Api, Endpoint, records::UpsertRecord};
     ///
-    /// // create multiple A records for test.example.org
-    /// let record = UpsertRecord { rrset_values: vec!["10.0.0.1".to_owned(), "10.0.0.2".to_owned()], rrset_ttl: Some(300) };
-    /// api.upsert_record_by_name_and_type("example.org", "test", "A", &record).await?;
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let api = Api::build(Endpoint::Prod, "token")?;
+    ///
+    ///     // create multiple A records for test.example.org
+    ///     let record = UpsertRecord { rrset_values: vec!["10.0.0.1".to_owned(), "10.0.0.2".to_owned()], rrset_ttl: Some(300) };
+    ///     api.upsert_record_by_name_and_type("example.org", "test", "A", &record).await?;
+    ///
+    ///     Ok(())
+    /// }
     /// ```
     pub async fn upsert_record_by_name_and_type(
         &self,
@@ -172,10 +209,17 @@ impl Api {
     /// # Examples:
     ///
     /// ```no_run
-    /// let api = Api::build(Endpoint::Prod, "token")?;
+    /// use gandi_v5_livedns_api::{Api, Endpoint};
     ///
-    /// // delete A records for test.example.org
-    /// api.delete_record_by_name_and_type("example.org", "test", "A").await?;
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let api = Api::build(Endpoint::Prod, "token")?;
+    ///
+    ///     // delete A records for test.example.org
+    ///     api.delete_record_by_name_and_type("example.org", "test", "A").await?;
+    ///
+    ///     Ok(())
+    /// }
     /// ```
     pub async fn delete_record_by_name_and_type(
         &self,
@@ -194,7 +238,7 @@ impl Api {
 
 #[cfg(test)]
 mod tests {
-    use crate::{records::UpsertRecord, Api};
+    use crate::{Api, records::UpsertRecord};
     use std::env;
 
     #[tokio::test]
@@ -211,7 +255,10 @@ mod tests {
 
         assert!(res.is_err());
 
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records)"
+        );
     }
 
     #[tokio::test]
@@ -228,7 +275,10 @@ mod tests {
 
         assert!(res.is_err());
 
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test)"
+        );
     }
 
     #[tokio::test]
@@ -247,7 +297,10 @@ mod tests {
 
         assert!(res.is_err());
 
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)"
+        );
     }
 
     #[tokio::test]
@@ -270,7 +323,10 @@ mod tests {
 
         assert!(res.is_err());
 
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)"
+        );
     }
 
     #[tokio::test]
@@ -293,7 +349,10 @@ mod tests {
 
         assert!(res.is_err());
 
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)"
+        );
     }
 
     #[tokio::test]
@@ -312,6 +371,9 @@ mod tests {
 
         assert!(res.is_err());
 
-        assert_eq!(res.unwrap_err().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)");
+        assert_eq!(
+            res.unwrap_err().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)"
+        );
     }
 }

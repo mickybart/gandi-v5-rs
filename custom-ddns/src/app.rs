@@ -3,7 +3,7 @@ mod health;
 
 use std::{error::Error, sync::Arc};
 
-use axum::{routing::get, Router};
+use axum::{Router, routing::get};
 use tokio::signal;
 use tower_http::trace::{self, TraceLayer};
 use tracing::Level;

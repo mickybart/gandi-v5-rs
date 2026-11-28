@@ -9,22 +9,24 @@
 //!
 //! # Examples
 //!
-//! ```
-//! use std:env;
+//! ```no_run
+//! use std::env;
 //! use gandi_v5_livedns_api::{Api, Endpoint};
 //!
 //! #[tokio::main]
-//! async fn main() -> Result<(), Box<dyn Error>> {
+//! async fn main() -> Result<(), Box<dyn std::error::Error>> {
 //!     let personal_access_token = env::var("GANDI_V5_PAT")?;
 //!
 //!     let api = Api::build(Endpoint::Prod, &personal_access_token)?;
+//!
+//!     Ok(())
 //! }
 //! ```
 
 mod api;
 mod engine;
 
+pub use api::Api;
 pub use api::domains;
 pub use api::records;
-pub use api::Api;
 pub use engine::Endpoint;

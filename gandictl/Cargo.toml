@@ -1,7 +1,7 @@
 [package]
 name = "gandictl"
-version = "0.1.0"
-edition = "2021"
+version = "0.2.0"
+edition = "2024"
 authors = ["mickybart <mickybart@pygoscelis.org>"]
 description = "gandictl controls the gandi.net management console"
 repository = "https://github.com/mickybart/gandi-v5-rs"
@@ -13,8 +13,8 @@ keywords = ["gandi"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-clap = { version = "4.5.3", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 gandi-v5-livedns-api = { path = "../gandi-v5-livedns-api" }
-serde = { version = "1.0.197", features = ["derive"] }
-serde_yaml = "0.9.33"
-tokio = { version = "1.36.0", features = ["macros", "rt-multi-thread"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_yaml = "0.9.34"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

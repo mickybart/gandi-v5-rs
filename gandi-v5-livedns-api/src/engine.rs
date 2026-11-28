@@ -1,6 +1,6 @@
 //! Types for working with RESTful Api.
 
-use reqwest::{header, Client};
+use reqwest::{Client, header};
 use serde::de::DeserializeOwned;
 use std::error::Error;
 
@@ -27,16 +27,6 @@ impl Engine {
     ///
     /// This function will build a new `Engine` object that will be used
     /// internally by `Api` object to authenticate and query Gandi RESTful Api.
-    ///
-    /// # Examples
-    ///
-    /// ```no_run
-    /// let personal_access_token = "token".to_owned();
-    ///
-    /// let engine = Engine::build(Endpoint::Prod, &personal_access_token)?;
-    /// let engine = Engine::build(Endpoint::Sandbox, &personal_access_token)?;
-    /// let engine = Engine::build(Endpoint::Custom {"https://localhost".to_owned()}, &personal_access_token)?;
-    /// ```
     pub(crate) fn build(endpoint: Endpoint, pat: &str) -> Result<Self, Box<dyn Error>> {
         // Bearer with Personal Access Token
         let bearer_pat = "Bearer ".to_owned() + pat;

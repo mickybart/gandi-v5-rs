@@ -7,7 +7,7 @@ mod cli;
 mod output;
 
 use cli::*;
-use gandi_v5_livedns_api::{records::UpsertRecord, Api, Endpoint};
+use gandi_v5_livedns_api::{Api, Endpoint, records::UpsertRecord};
 use output::handler_yaml;
 use std::{env, error::Error, process::ExitCode};
 
@@ -145,11 +145,11 @@ async fn livedns_delete(command: LiveDnsDeleteCommands, api: &Api) -> Result<(),
 
 #[cfg(test)]
 mod tests {
+    use crate::Api;
     use crate::livedns_apply;
     use crate::livedns_create;
     use crate::livedns_delete;
     use crate::livedns_get;
-    use crate::Api;
     use std::env;
 
     #[tokio::test]
@@ -176,7 +176,10 @@ mod tests {
         .await;
 
         assert!(res.is_err());
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org)"
+        );
     }
 
     #[tokio::test]
@@ -194,7 +197,10 @@ mod tests {
         .await;
 
         assert!(res.is_err());
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records)"
+        );
     }
 
     #[tokio::test]
@@ -212,7 +218,10 @@ mod tests {
         .await;
 
         assert!(res.is_err());
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test)"
+        );
     }
 
     #[tokio::test]
@@ -231,7 +240,10 @@ mod tests {
         .await;
 
         assert!(res.is_err());
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)"
+        );
     }
 
     #[tokio::test]
@@ -252,7 +264,10 @@ mod tests {
         .await;
 
         assert!(res.is_err());
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)"
+        );
     }
 
     #[tokio::test]
@@ -273,7 +288,10 @@ mod tests {
         .await;
 
         assert!(res.is_err());
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)"
+        );
     }
 
     #[tokio::test]
@@ -292,6 +310,9 @@ mod tests {
         .await;
 
         assert!(res.is_err());
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org/records/test/A)"
+        );
     }
 }

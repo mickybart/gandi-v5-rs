@@ -4,7 +4,7 @@ use axum::{
     extract::{Path, Query, State},
     http::{HeaderMap, StatusCode},
 };
-use gandi_v5_livedns_api::{records::UpsertRecord, Api, Endpoint};
+use gandi_v5_livedns_api::{Api, Endpoint, records::UpsertRecord};
 use serde::Deserialize;
 
 use crate::config::AppConfig;
@@ -42,7 +42,7 @@ pub(crate) async fn gandi(
             return (
                 StatusCode::FORBIDDEN,
                 "No authorization header provided".to_owned(),
-            )
+            );
         }
     };
 

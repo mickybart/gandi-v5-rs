@@ -29,11 +29,18 @@ impl Api {
     /// # Examples:
     ///
     /// ```no_run
-    /// let api = Api::build(Endpoint::Prod, "token")?;
+    /// use gandi_v5_livedns_api::{Api, Endpoint};
     ///
-    /// let domains = api.domains().await?;
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let api = Api::build(Endpoint::Prod, "token")?;
     ///
-    /// println!("{:?}", domains);
+    ///     let domains = api.domains().await?;
+    ///
+    ///     println!("{:?}", domains);
+    ///
+    ///     Ok(())
+    /// }
     /// ```
     pub async fn domains(&self) -> Result<Vec<Domain>, Box<dyn Error>> {
         self.engine.get("/livedns/domains").await
@@ -46,11 +53,18 @@ impl Api {
     /// # Example:
     ///
     /// ```no_run
-    /// let api = Api::build(Endpoint::Prod, "token")?;
+    /// use gandi_v5_livedns_api::{Api, Endpoint};
     ///
-    /// let domain_info = api.domain("example.org").await?;
+    /// #[tokio::main]
+    /// async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    ///     let api = Api::build(Endpoint::Prod, "token")?;
     ///
-    /// println!("{:?}", domain_info);
+    ///     let domain_info = api.domain("example.org").await?;
+    ///
+    ///     println!("{:?}", domain_info);
+    ///
+    ///     Ok(())
+    /// }
     /// ```
     pub async fn domain(&self, fqdn: &str) -> Result<DomainInfo, Box<dyn Error>> {
         self.engine.get(&format!("/livedns/domains/{}", fqdn)).await
@@ -96,7 +110,10 @@ mod tests {
 
         assert!(res.is_err());
 
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (404 Not Found) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org)"
+        );
     }
 
     #[tokio::test]
@@ -111,6 +128,9 @@ mod tests {
 
         assert!(res.is_err());
 
-        assert_eq!(res.unwrap_err().as_ref().to_string(), "HTTP status client error (403 Forbidden) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org)");
+        assert_eq!(
+            res.unwrap_err().as_ref().to_string(),
+            "HTTP status client error (403 Forbidden) for url (https://api.sandbox.gandi.net/v5/livedns/domains/pygoscelis-sandbox.org)"
+        );
     }
 }

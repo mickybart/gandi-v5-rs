@@ -9,6 +9,7 @@ readme = "README.md"
 license = "Apache-2.0"
 categories = ["command-line-utilities"]
 keywords = ["gandi"]
+publish = false
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -18,3 +19,6 @@ gandi-v5-livedns-api = { path = "../gandi-v5-livedns-api" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_yaml = "0.9.34"
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(tarpaulin_include)'] }

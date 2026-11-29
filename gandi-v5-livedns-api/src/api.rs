@@ -61,6 +61,7 @@ use std::error::Error;
 ///     Ok(())
 /// }
 /// ```
+#[derive(Clone)]
 pub struct Api {
     engine: Engine,
 }

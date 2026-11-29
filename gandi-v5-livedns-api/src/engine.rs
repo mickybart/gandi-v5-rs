@@ -5,6 +5,7 @@ use serde::de::DeserializeOwned;
 use std::error::Error;
 
 /// The engine ables to auth and query Gandi Api.
+#[derive(Clone)]
 pub(crate) struct Engine {
     /// A `Client` with Personal Access Token set to authenticate against Gandi Api.
     client: Client,

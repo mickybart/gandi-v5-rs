@@ -1,0 +1,16 @@
+[generator]
+spec_path = "https://kubernetes-sigs.github.io/external-dns/latest/api/webhook.yaml"
+output_dir = "src/generated"
+module_name = "api"
+
+[features]
+enable_async_client = false
+
+[server]
+framework = "axum"
+operations = [
+  "tag:initialization",
+  "tag:listing",
+  "tag:update",
+]
+prune_models = true

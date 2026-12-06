@@ -1,6 +1,6 @@
 [package]
 name = "gandi-v5-livedns-api"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 authors = ["mickybart <mickybart@pygoscelis.org>"]
 description = "Gandi LiveDNS Api"
@@ -15,7 +15,7 @@ keywords = ["gandi"]
 [dependencies]
 reqwest = { version = "0.13.5", features = ["json"] }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde_json = "1.0.156"
 
 [dev-dependencies]
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

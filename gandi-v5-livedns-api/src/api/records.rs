@@ -241,6 +241,7 @@ mod tests {
     use crate::{Api, records::UpsertRecord};
     use std::env;
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn records_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -261,6 +262,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn record_by_name_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -281,6 +283,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn record_by_name_and_type_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -303,6 +306,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn create_record_by_name_and_type_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -329,6 +333,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn upsert_record_by_name_and_type_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -355,6 +360,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn delete_record_by_name_and_type_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();

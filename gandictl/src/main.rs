@@ -152,6 +152,7 @@ mod tests {
     use crate::livedns_get;
     use std::env;
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn get_domains() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -162,6 +163,7 @@ mod tests {
         assert!(res.is_ok());
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn get_domain_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -182,6 +184,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn get_records_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -203,6 +206,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn get_records_name_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -224,6 +228,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn get_record_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -246,6 +251,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn create_record_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -270,6 +276,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn apply_record_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -294,6 +301,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn delete_record_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();

@@ -77,6 +77,7 @@ mod tests {
 
     use crate::Api;
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn domains_empty() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -96,6 +97,7 @@ mod tests {
         assert!(res.is_empty());
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn domain_404() {
         let pat = env::var("GANDI_V5_SANDBOX_PAT").unwrap();
@@ -116,6 +118,7 @@ mod tests {
         );
     }
 
+    #[ignore = "sandbox broken"]
     #[tokio::test]
     async fn domain_403() {
         let api = Api::build(crate::Endpoint::Sandbox, "INVALID");

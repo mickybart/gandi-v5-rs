@@ -1,0 +1,34 @@
+name: External DNS image
+
+on:
+  push:
+    tags:
+      - "external-dns-*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    with:
+      # The Containerfile expects the whole cargo workspace at the root of
+      # the build context.
+      context: .
+      file: gandi-external-dns-provider/Containerfile
+      platforms: linux/amd64,linux/arm64
+      output: image
+      push: true
+      cache: true
+      meta-images: docker.io/mickybart/gandi-external-dns-provider
+      # Tag external-dns-1.2.3 publishes 1.2.3 (semver without the prefix)
+      # plus latest.
+      meta-tags: |
+        type=match,pattern=external-dns-(.*),group=1
+        type=raw,value=latest
+    secrets:
+      registry-auths: |
+        - registry: docker.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      github-token: ${{ secrets.GITHUB_TOKEN }}

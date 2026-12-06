@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   build:
@@ -25,7 +26,6 @@ jobs:
       # plus latest.
       meta-tags: |
         type=match,pattern=external-dns-(.*),group=1
-        type=raw,value=latest
     secrets:
       registry-auths: |
         - registry: docker.io

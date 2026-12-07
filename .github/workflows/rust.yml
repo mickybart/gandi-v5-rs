@@ -1,8 +1,8 @@
 name: Rust
 
 on:
-  # push:
-  #   branches: [ "main" ]
+  push:
+    branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
 
@@ -10,8 +10,7 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  build:
-
+  test:
     runs-on: ubuntu-latest
 
     steps:
@@ -25,6 +24,29 @@ jobs:
           target
         key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
     - name: Run tests
-      run: cargo test --verbose
-    # - name: Build
-    #   run: cargo build --verbose --release
+      run: cargo test
+
+  publish:
+    # Only publish when the changes are merged/pushed to main, after tests.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+          target
+        key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+    - name: Login into crates.io
+      run: cargo login ${{ secrets.CRATES_IO }}
+    - name: Build binaries in "release" mode
+      run: cargo build -r
+    - name: "Package for crates.io"
+      run: cargo package # publishes a package as a tarball
+    - name: "Publish to crates.io"
+      run: cargo publish # publishes your crate as a library that can be added as a dependency

@@ -1,6 +1,6 @@
 [package]
 name = "gandictl"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 authors = ["mickybart <mickybart@pygoscelis.org>"]
 description = "gandictl controls the gandi.net management console"
@@ -15,7 +15,7 @@ publish = false
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }
-gandi-v5-livedns-api = { path = "../gandi-v5-livedns-api" }
+gandi-v5-livedns-api = { version = "0.3.0", path = "../gandi-v5-livedns-api" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_yaml = "0.9.34"
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }

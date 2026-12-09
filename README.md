@@ -5,10 +5,10 @@ The main goal of this project is to provide:
     - [LiveDNS Api](gandi-v5-livedns-api/README.md)
 - command line tool to control the gandi.net management console
     - [gandictl](gandictl/README.md)
-- a service to update DNS entry for DynamicDNS support
-    - [Custom Dynamic DNS service](custom-ddns/README.md)
+- an [external-dns](https://github.com/kubernetes-sigs/external-dns) webhook provider for Gandi LiveDNS
+    - [External DNS provider](gandi-external-dns-provider/README.md)
 
-Currently, there is no target to cover all APIs provided by Gandi V5. This project is mainly build to share a working base and finally provides a DDNS service usable with some TP-Link routers and any custom DDNS compatible routers.
+Currently, there is no target to cover all APIs provided by Gandi V5. This project is mainly build to share a working base and finally provides a service to keep Kubernetes DNS records in sync with Gandi.
 
 Contribution or submitted issues will be helpful to determine the global interest around Gandi V5 to improve API coverage.
 
@@ -19,7 +19,7 @@ Contribution or submitted issues will be helpful to determine the global interes
 ## Tools
 
 - [gandictl](gandictl/README.md) 
-- [Custom Dynamic DNS service](custom-ddns/README.md)
+- [External DNS provider](gandi-external-dns-provider/README.md)
 
 ## Development
 
@@ -55,6 +55,3 @@ cargo tarpaulin --engine llvm --out Html --skip-clean --target-dir target/covera
 cargo doc
 ```
 
-## Packaging
-
-- [archlinux](packaging/README.md)

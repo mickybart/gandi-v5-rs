@@ -1,7 +1,7 @@
 # Maintainer: mickybart <mickybart at pygoscelis dot org>
 pkbbase=gandictl-git
 pkgname=('gandictl-git' 'gandictl-ddns-git')
-pkgver=r36.c1821c3
+pkgver=r51.5490287
 pkgrel=1
 arch=('x86_64')
 url="https://github.com/mickybart/gandi-v5-rs"

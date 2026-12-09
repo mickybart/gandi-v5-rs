@@ -3,6 +3,10 @@ name: Rust
 on:
   push:
     branches: [ "main" ]
+    # Publish-relevant changes only
+    paths:
+      - "gandi-v5-livedns-api/**"
+      - "Cargo.lock"
   pull_request:
     branches: [ "main" ]
 

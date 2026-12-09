@@ -1,0 +1,57 @@
+name: External DNS image rebuild
+
+# Biweekly rebuild of the external-dns provider image: take the latest
+# external-dns-* tag, increment the patch and push the new tag so the
+# rebuild is traceable, then build and publish the image for that version.
+# A tag pushed with GITHUB_TOKEN does not trigger the tag-push workflow,
+# which is why the build is invoked directly below.
+
+on:
+  schedule:
+    # 1st and 15th of each month at 03:00 UTC.
+    - cron: "0 3 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compute and push next tag
+        id: next
+        run: |
+          latest=$(git tag -l 'external-dns-*' --sort=-v:refname | head -n 1)
+          if [ -z "$latest" ]; then
+            echo "no external-dns-* tag found" >&2
+            exit 1
+          fi
+
+          version=${latest#external-dns-}
+          major=$(echo "$version" | cut -d. -f1)
+          minor=$(echo "$version" | cut -d. -f2)
+          patch=$(echo "$version" | cut -d. -f3)
+          new_version="$major.$minor.$((patch + 1))"
+          tag="external-dns-$new_version"
+
+          git tag "$tag"
+          git push origin "$tag"
+
+          echo "version=$new_version" >> "$GITHUB_OUTPUT"
+          echo "bumped $latest to $tag" >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: bump
+    uses: ./.github/workflows/external-dns-image-build.yml
+    with:
+      # The build runs on the commit the new tag points to (HEAD of the
+      # default branch at the time of the run).
+      meta-tags: |
+        type=raw,value=${{ needs.bump.outputs.version }}
+    secrets: inherit

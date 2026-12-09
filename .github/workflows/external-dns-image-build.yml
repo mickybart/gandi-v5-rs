@@ -1,0 +1,33 @@
+name: External DNS image build
+
+# Reusable workflow holding the shared image build configuration for the
+# gandi-external-dns-provider, used by both the release (tag push) and the
+# scheduled rebuild workflows. Callers only provide the image tags.
+
+on:
+  workflow_call:
+    inputs:
+      meta-tags:
+        description: "Image tags, one docker/metadata-action entry per line"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    with:
+      # The Containerfile expects the whole cargo workspace at the root of
+      # the build context.
+      context: .
+      file: gandi-external-dns-provider/Containerfile
+      platforms: linux/amd64,linux/arm64
+      output: image
+      push: true
+      cache: true
+      meta-images: docker.io/mickybart/gandi-external-dns-provider
+      meta-tags: ${{ inputs.meta-tags }}
+    secrets: inherit

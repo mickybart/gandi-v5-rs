@@ -10,25 +10,20 @@ permissions:
   id-token: write
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.extract.outputs.version }}
+    steps:
+      - name: Extract version from tag
+        id: extract
+        # Tag external-dns-1.2.3 publishes image 1.2.3.
+        run: echo "version=${GITHUB_REF_NAME#external-dns-}" >> "$GITHUB_OUTPUT"
+
   build:
-    uses: docker/github-builder/.github/workflows/build.yml@v1
+    needs: version
+    uses: ./.github/workflows/external-dns-image-build.yml
     with:
-      # The Containerfile expects the whole cargo workspace at the root of
-      # the build context.
-      context: .
-      file: gandi-external-dns-provider/Containerfile
-      platforms: linux/amd64,linux/arm64
-      output: image
-      push: true
-      cache: true
-      meta-images: docker.io/mickybart/gandi-external-dns-provider
-      # Tag external-dns-1.2.3 publishes 1.2.3 (semver without the prefix)
-      # plus latest.
       meta-tags: |
-        type=match,pattern=external-dns-(.*),group=1
-    secrets:
-      registry-auths: |
-        - registry: docker.io
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-      github-token: ${{ secrets.GITHUB_TOKEN }}
+        type=raw,value=${{ needs.version.outputs.version }}
+    secrets: inherit

@@ -64,6 +64,74 @@ dry_run: false
 Log verbosity follows `RUST_LOG` when set (default: `info`; the tower-http
 tracing layer is also at `info`).
 
+## Deploy with external-dns on Kubernetes
+
+The provider ships as a container image (`mickybart/gandi-external-dns-provider`)
+and runs alongside external-dns using its
+[webhook provider](https://kubernetes-sigs.github.io/external-dns/latest/guides/webhook-provider/)
+mode.
+
+**1. Minimal `config.yaml`** — declare the Gandi zones to manage and the
+Personal Access Token (this file also supports the optional keys described in
+the configuration table above):
+
+```yaml
+filters:
+  - domain.tld
+pat: <your personal access token>
+```
+
+**2. Create the secret in the cluster**:
+
+```bash
+kubectl -n external-dns create secret generic gandi-config --from-file=config.yaml
+```
+
+**3. Prepare a `values-gandi.yaml`** for the external-dns Helm chart:
+
+```yaml
+provider:
+  name: webhook
+  webhook:
+    image:
+      repository: mickybart/gandi-external-dns-provider
+      tag: latest
+    extraVolumeMounts:
+      - name: gandi
+        mountPath: /etc/gandi-external-dns-provider/
+        readOnly: true
+    # env:
+    #   - name: RUST_LOG
+    #     value: debug
+
+extraVolumes:
+  - name: gandi
+    secret:
+      secretName: gandi-config
+
+domainFilters:
+  - domain.tld
+```
+
+The secret is mounted at `/etc/gandi-external-dns-provider/`, which is the
+directory the image passes to the provider by default
+(`--config /etc/gandi-external-dns-provider/config.yaml`). Un-comment the
+`env` block to raise the log level for troubleshooting.
+
+**4. Install or upgrade the chart**:
+
+```bash
+helm repo add external-dns https://kubernetes-sigs.github.io/external-dns/
+
+helm upgrade \
+    --install \
+    --create-namespace \
+    --namespace external-dns \
+    external-dns external-dns/external-dns \
+    --version 1.24.0 \
+    -f values-gandi.yaml
+```
+
 ## Container image
 
 A `Containerfile` builds a fully static binary (musl, via the `rust:1-alpine`

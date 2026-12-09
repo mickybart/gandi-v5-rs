@@ -12,7 +12,6 @@ WORKDIR /workspace
 
 # Copy the workspace: this crate, its workspace siblings and the manifests.
 COPY Cargo.toml Cargo.lock ./
-COPY custom-ddns ./custom-ddns
 COPY gandi-external-dns-provider ./gandi-external-dns-provider
 COPY gandi-v5-livedns-api ./gandi-v5-livedns-api
 COPY gandictl ./gandictl

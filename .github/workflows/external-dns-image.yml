@@ -26,4 +26,9 @@ jobs:
     with:
       meta-tags: |
         type=raw,value=${{ needs.version.outputs.version }}
-    secrets: inherit
+    secrets:
+      registry-auths: |
+        - registry: docker.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      github-token: ${{ secrets.GITHUB_TOKEN }}

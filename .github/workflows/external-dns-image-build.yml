@@ -11,6 +11,13 @@ on:
         description: "Image tags, one docker/metadata-action entry per line"
         type: string
         required: true
+    secrets:
+      registry-auths:
+        description: "Registry authentication for docker.io"
+        required: true
+      github-token:
+        description: "GitHub token used by the builder for the Git context"
+        required: true
 
 permissions:
   contents: read
@@ -30,4 +37,6 @@ jobs:
       cache: true
       meta-images: docker.io/mickybart/gandi-external-dns-provider
       meta-tags: ${{ inputs.meta-tags }}
-    secrets: inherit
+    secrets:
+      registry-auths: ${{ secrets.registry-auths }}
+      github-token: ${{ secrets.github-token }}

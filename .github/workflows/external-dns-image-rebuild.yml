@@ -54,4 +54,9 @@ jobs:
       # default branch at the time of the run).
       meta-tags: |
         type=raw,value=${{ needs.bump.outputs.version }}
-    secrets: inherit
+    secrets:
+      registry-auths: |
+        - registry: docker.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      github-token: ${{ secrets.GITHUB_TOKEN }}

@@ -13,9 +13,9 @@ keywords = ["gandi"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-reqwest = { version = "0.13.5", features = ["json"] }
+reqwest = { version = "0.13.6", features = ["json"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 
 [dev-dependencies]
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread"] }

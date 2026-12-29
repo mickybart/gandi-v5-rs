@@ -700,7 +700,7 @@ dependencies = [
 
 [[package]]
 name = "gandi-external-dns-provider"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "axum",
@@ -720,7 +720,7 @@ dependencies = [
 
 [[package]]
 name = "gandi-v5-livedns-api"
-version = "0.3.1"
+version = "0.3.2"
 dependencies = [
  "reqwest",
  "serde",
